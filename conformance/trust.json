@@ -1,0 +1,68 @@
+{
+  "production": {
+    "$comment": "Add the relying party's own keys, pinned certificates and TSA certificates here.",
+    "keys": {},
+    "certificates": [],
+    "tsa_certificates": [],
+    "reviewers": {},
+    "revocations": []
+  },
+  "test": {
+    "$comment": "PUBLISHED TEST KEYS ONLY, derived from fixed seeds in make_conformance.py. The verifier refuses them unless run with --test-vectors.",
+    "keys": {
+      "producer-test-key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=\n-----END PUBLIC KEY-----\n",
+      "redactor-test-key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAgTl3Dqh9F19Wo1Rmw0x+zMuNipG07jeiXfYPW4/Js5Q=\n-----END PUBLIC KEY-----\n",
+      "eraser-test-key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiodf/x6zhFFXes1a/uQFRWVo3XyJ4JCGOgVXvHr0nxc=\n-----END PUBLIC KEY-----\n"
+    },
+    "certificates": [
+      "8c78b7c3649f6cc19e6e2dbeeb3c7b70b904641a6ad09c1e9ad8cec100163b95"
+    ],
+    "tsa_certificates": [
+      "a3f485fd7ba816fa3d336807ed27bee9ae6b421a187d7837eec0ce757b80e4d9"
+    ],
+    "reviewers": {
+      "owner-reviewer-test-key": {
+        "key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA6kpsY+KcUgq+9VB7Ey7F+ZVHdq6+vnuSQh7qaRRG0iw=\n-----END PUBLIC KEY-----\n",
+        "id": "reviewer:owner-test",
+        "name": "Test Owner",
+        "role": "owner"
+      },
+      "partner-reviewer-test-key": {
+        "key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAE5j2LG0aRXxRumpLXz29L2n8qTIWIY3ImX5Ba9F9k8o=\n-----END PUBLIC KEY-----\n",
+        "id": "reviewer:partner-test",
+        "name": "Test Partner",
+        "role": "partner"
+      }
+    },
+    "revocations": [
+      {
+        "dsseEnvelope": {
+          "payload": "eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJzdWJqZWN0IjpbeyJuYW1lIjoiUC1yZXZva2VkIiwiZGlnZXN0Ijp7InNoYTI1NiI6ImU1MzJhOGY2OWY0YjNmNzIyNDI1YjY0MzZmZDQ5MGJlMGI4MjI0MDM0N2Y4Yzc2NDJmNGIwNTRhOTJlNTBlYTAifX1dLCJwcmVkaWNhdGVUeXBlIjoiaHR0cHM6Ly9hZWIuaW52aWN0cmEuZGV2L3YxL3ByZWRpY2F0ZS9wb2xpY3ktcmV2b2NhdGlvbiIsInByZWRpY2F0ZSI6eyJwb2xpY3lfaWQiOiJQLXJldm9rZWQiLCJ0aW1lIjoiMjAyNi0xMi0wMVQxMDozMDowMFoiLCJyZWFzb24iOiJ0ZXN0IHZlY3RvciJ9fQ==",
+          "payloadType": "application/vnd.in-toto+json",
+          "signatures": [
+            {
+              "sig": "wRrBFC2SxglKSIGmSfPQ/ZJuyWrcHCECPsxAxDxzp9VBRCp+lNVGzvDr454Y98KsOkdSdnls9Tr8ompw/MQyBQ=="
+            }
+          ]
+        },
+        "publicKey": {
+          "hint": "owner-reviewer-test-key"
+        }
+      },
+      {
+        "dsseEnvelope": {
+          "payload": "eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJzdWJqZWN0IjpbeyJuYW1lIjoiUC1yZXZva2VkLWxhdGVyIiwiZGlnZXN0Ijp7InNoYTI1NiI6IjgxNGY5MmQ5ZjcxYzU1ZmJjZDA1ZjUzMmVkYjg1ZWU4ODJmODhhZDA1NDhhYWM2OGU2ZjljZGMzOGFhMDQ1MzMifX1dLCJwcmVkaWNhdGVUeXBlIjoiaHR0cHM6Ly9hZWIuaW52aWN0cmEuZGV2L3YxL3ByZWRpY2F0ZS9wb2xpY3ktcmV2b2NhdGlvbiIsInByZWRpY2F0ZSI6eyJwb2xpY3lfaWQiOiJQLXJldm9rZWQtbGF0ZXIiLCJ0aW1lIjoiMjAyNi0xMi0yMFQwMDowMDowMFoiLCJyZWFzb24iOiJ0ZXN0IHZlY3RvciJ9fQ==",
+          "payloadType": "application/vnd.in-toto+json",
+          "signatures": [
+            {
+              "sig": "/IE40h/4N5hoBoQ2xntuwaDHFZy9BXPgAWzDGSkIrY26yCxcH697Jaxy+UmqG4q7WQb7EP1ltAFSv/iKTyFMAg=="
+            }
+          ]
+        },
+        "publicKey": {
+          "hint": "owner-reviewer-test-key"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aeb.invictra.dev/v1/schemas/signoff.schema.json",
+  "title": "AEB sign-off profile: signed files and the statements inside them (SPEC section 17 and 18)",
+  "$defs": {
+    "signed": {
+      "description": "A sign-off, policy, revocation or sample review file: a DSSE envelope and the hint of the key that signed it",
+      "type": "object",
+      "required": [
+        "dsseEnvelope",
+        "publicKey"
+      ],
+      "properties": {
+        "dsseEnvelope": {
+          "type": "object",
+          "required": [
+            "payload",
+            "payloadType",
+            "signatures"
+          ],
+          "properties": {
+            "payload": {
+              "type": "string",
+              "minLength": 1
+            },
+            "payloadType": {
+              "const": "application/vnd.in-toto+json"
+            },
+            "signatures": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "sig"
+                ],
+                "properties": {
+                  "sig": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "publicKey": {
+          "type": "object",
+          "required": [
+            "hint"
+          ],
+          "properties": {
+            "hint": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "item": {
+          "type": "string",
+          "minLength": 2,
+          "description": "batch sign-offs only: the exact JSON text of this bundle's item"
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/sha256hex"
+          }
+        },
+        "policy": {
+          "$ref": "#/$defs/signed",
+          "description": "policy sign-offs only: the signed delegation policy"
+        }
+      }
+    },
+    "statement": {
+      "type": "object",
+      "required": [
+        "_type",
+        "subject",
+        "predicateType",
+        "predicate"
+      ],
+      "properties": {
+        "_type": {
+          "const": "https://in-toto.io/Statement/v1"
+        },
+        "subject": {
+          "type": "array",
+          "minItems": 1
+        },
+        "predicateType": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "predicate": {
+          "type": "object"
+        }
+      }
+    },
+    "risk": {
+      "enum": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "opinion": {
+      "type": "object",
+      "required": [
+        "text",
+        "written_by",
+        "method"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_by": {
+          "$ref": "common.schema.json#/$defs/party"
+        },
+        "method": {
+          "enum": [
+            "typed",
+            "voice-transcribed"
+          ]
+        },
+        "audio": {
+          "$ref": "common.schema.json#/$defs/digestset"
+        },
+        "label": {
+          "type": "string"
+        }
+      }
+    },
+    "item": {
+      "description": "What one sign-off covers in one bundle",
+      "type": "object",
+      "required": [
+        "bundle_id",
+        "leaf_count",
+        "root",
+        "conclusion"
+      ],
+      "properties": {
+        "bundle_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "leaf_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "root": {
+          "$ref": "common.schema.json#/$defs/sha256hex"
+        },
+        "conclusion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "opinion": {
+          "$ref": "#/$defs/opinion"
+        },
+        "policy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "risk": {
+          "$ref": "#/$defs/risk"
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "approval": {
+      "description": "predicate of https://aeb.invictra.dev/v1/predicate/approval",
+      "type": "object",
+      "required": [
+        "scope",
+        "approver",
+        "decision",
+        "time",
+        "root"
+      ],
+      "properties": {
+        "scope": {
+          "enum": [
+            "bundle",
+            "batch"
+          ]
+        },
+        "approver": {
+          "$ref": "common.schema.json#/$defs/party"
+        },
+        "decision": {
+          "enum": [
+            "approved",
+            "rejected"
+          ]
+        },
+        "time": {
+          "$ref": "common.schema.json#/$defs/time"
+        },
+        "root": {
+          "$ref": "common.schema.json#/$defs/sha256hex"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "batch only: number of items in the batch tree"
+        }
+      }
+    },
+    "policy": {
+      "description": "predicate of https://aeb.invictra.dev/v1/predicate/delegation-policy",
+      "type": "object",
+      "required": [
+        "policy_id",
+        "issuer",
+        "delegate",
+        "classes",
+        "max_risk",
+        "subjects",
+        "not_before",
+        "expires"
+      ],
+      "properties": {
+        "policy_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issuer": {
+          "$ref": "common.schema.json#/$defs/party"
+        },
+        "delegate": {
+          "type": "string",
+          "minLength": 1,
+          "description": "hint of the machine key that may sign under this policy"
+        },
+        "classes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "max_risk": {
+          "$ref": "#/$defs/risk"
+        },
+        "subjects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "not_before": {
+          "$ref": "common.schema.json#/$defs/time"
+        },
+        "expires": {
+          "$ref": "common.schema.json#/$defs/time"
+        }
+      }
+    },
+    "revocation": {
+      "description": "predicate of https://aeb.invictra.dev/v1/predicate/policy-revocation",
+      "type": "object",
+      "required": [
+        "policy_id",
+        "time"
+      ],
+      "properties": {
+        "policy_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "$ref": "common.schema.json#/$defs/time"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "sample_review": {
+      "description": "predicate of https://aeb.invictra.dev/v1/predicate/sample-review",
+      "type": "object",
+      "required": [
+        "period",
+        "seed",
+        "population",
+        "size",
+        "sample",
+        "results",
+        "reviewer",
+        "time"
+      ],
+      "properties": {
+        "period": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seed": {
+          "type": "object",
+          "required": [
+            "log",
+            "date",
+            "head"
+          ],
+          "properties": {
+            "log": {
+              "type": "string",
+              "minLength": 1
+            },
+            "date": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "head": {
+              "$ref": "common.schema.json#/$defs/sha256hex"
+            }
+          }
+        },
+        "population": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sample": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "bundle_id",
+              "outcome"
+            ],
+            "properties": {
+              "bundle_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "outcome": {
+                "enum": [
+                  "ok",
+                  "issue"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "reviewer": {
+          "$ref": "common.schema.json#/$defs/party"
+        },
+        "time": {
+          "$ref": "common.schema.json#/$defs/time"
+        }
+      }
+    }
+  }
+}

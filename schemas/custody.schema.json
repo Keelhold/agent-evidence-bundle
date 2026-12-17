@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aeb.invictra.dev/v1/schemas/custody.schema.json",
+  "title": "AEB custody record",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    }
+  ],
+  "required": [
+    "actor",
+    "event"
+  ],
+  "properties": {
+    "type": {
+      "const": "https://aeb.invictra.dev/v1/record/custody"
+    },
+    "actor": {
+      "$ref": "common.schema.json#/$defs/party"
+    },
+    "event": {
+      "enum": [
+        "created",
+        "appended",
+        "sealed",
+        "transferred",
+        "redacted",
+        "exported",
+        "erased"
+      ]
+    },
+    "redacted": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/sd_digest"
+      },
+      "uniqueItems": true
+    },
+    "to": {
+      "$ref": "common.schema.json#/$defs/party"
+    },
+    "note": {
+      "type": "string"
+    },
+    "erased": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/sha256hex"
+      },
+      "uniqueItems": true,
+      "description": "commitments of records replaced by tombstones"
+    },
+    "legal_basis": {
+      "type": "string",
+      "minLength": 1,
+      "description": "for example GDPR Art. 17"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

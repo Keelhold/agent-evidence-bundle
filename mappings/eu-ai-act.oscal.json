@@ -1,0 +1,189 @@
+{
+  "mapping-collection": {
+    "uuid": "d7fc0662-7208-5465-a729-7f7cfc7d70a1",
+    "metadata": {
+      "title": "AEB v1 to EU AI Act (Regulation (EU) 2024/1689)",
+      "last-modified": "2026-12-14T00:00:00Z",
+      "version": "0.1.0-draft",
+      "oscal-version": "1.2.0",
+      "props": [
+        {
+          "name": "review-status",
+          "value": "unreviewed draft, not legal advice"
+        },
+        {
+          "name": "reviewer",
+          "value": ""
+        },
+        {
+          "name": "reviewed-version",
+          "value": ""
+        },
+        {
+          "name": "oscal-schema-validated",
+          "value": "no"
+        }
+      ],
+      "remarks": "Unreviewed draft, not legal advice. Structure follows the OSCAL control mapping model but has not been validated against the official OSCAL schema. Article summaries were written from memory and must be checked against the Official Journal text."
+    },
+    "provenance": {
+      "method": "human",
+      "matching-rationale": "semantic",
+      "status": "draft",
+      "mapping-description": "Which AEB v1 records and levels can serve as evidence for each requirement, and what remains the operator's job. Meeting an AEB level is not compliance."
+    },
+    "mappings": [
+      {
+        "uuid": "74402547-8b56-5387-96e1-c69fb5f994be",
+        "source-resource": {
+          "type": "catalog",
+          "href": "https://aeb.invictra.dev/v1/spec"
+        },
+        "target-resource": {
+          "type": "catalog",
+          "href": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+        },
+        "maps": [
+          {
+            "uuid": "08983af2-3a9e-5913-945f-abe26e738e70",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-record-action"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-record-custody"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-integrity-I2"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "art-12.1"
+              }
+            ],
+            "remarks": "Art. 12(1), automatic recording of events over the system's lifetime: AEB action and custody records with seals give tamper-evident logs. Whether logging is automatic and covers the lifetime is the operator's design; AEB cannot show completeness (SPEC 14.1)."
+          },
+          {
+            "uuid": "8e846ee0-9284-51d6-ba2d-0b6022a4eecf",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-record-action"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-record-checkpoint"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-coverage-C3"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "art-12.2"
+              }
+            ],
+            "remarks": "Art. 12(2), logs that support identifying risk situations, post-market monitoring and monitoring of operation: C3 bundles link actions to inputs, outputs and authority. Choosing which events are relevant to risk is the operator's job."
+          },
+          {
+            "uuid": "24de9b8e-0c3f-5de4-b266-7e08a0871fb2",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-record-approval"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-coverage-C2"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "art-14.4.d"
+              }
+            ],
+            "remarks": "Art. 14(4)(d), ability to decide not to use, disregard, override or reverse an output: approval records with decision 'rejected' and action outcome 'denied' are evidence that oversight was exercised, not that the ability exists."
+          },
+          {
+            "uuid": "babddf69-f0bf-539a-8b89-a17fea55003c",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-record-action"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-record-approval"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "art-14.4.e"
+              }
+            ],
+            "remarks": "Art. 14(4)(e), ability to intervene or interrupt (for example a stop control): AEB can record the intervention as an action or approval. It does not provide the control."
+          },
+          {
+            "uuid": "ccf67da8-8048-5ec7-b712-c2fd73842a9c",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-integrity-I2"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-record-custody"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-compatibility"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "art-19.1"
+              }
+            ],
+            "remarks": "Art. 19(1), providers keep automatically generated logs for an appropriate period of at least six months: sealed bundles and the compatibility promises support long retention. Retention itself is the provider's job."
+          },
+          {
+            "uuid": "d02d7cd9-97da-5d44-b00f-cda3b503507f",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-integrity-I2"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-record-custody"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "art-26.6"
+              }
+            ],
+            "remarks": "Art. 26(6), deployers keep logs under their control for at least six months: same as Art. 19(1), for deployers."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aeb.invictra.dev/v1/schemas/common.schema.json",
+  "title": "AEB v1 shared definitions",
+  "$defs": {
+    "uuidv7": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+      "description": "RFC 3339, UTC, at most microseconds"
+    },
+    "sha256hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "digestset": {
+      "type": "object",
+      "required": [
+        "sha256"
+      ],
+      "properties": {
+        "sha256": {
+          "$ref": "#/$defs/sha256hex"
+        }
+      },
+      "description": "in-toto DigestSet; sha256 is required, other algorithms may be added"
+    },
+    "sd_digest": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "description": "base64url SHA-256 of a disclosure, as in SD-JWT"
+    },
+    "party": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "human",
+            "organization",
+            "agent",
+            "service"
+          ]
+        },
+        "pseudonymous": {
+          "type": "boolean"
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "time"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "id": {
+          "$ref": "#/$defs/uuidv7"
+        },
+        "time": {
+          "$ref": "#/$defs/time"
+        },
+        "_sd": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sd_digest"
+          },
+          "uniqueItems": true
+        },
+        "crit": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "critical": {
+          "type": "boolean"
+        },
+        "ext": {
+          "type": "object"
+        },
+        "salt": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{22,}$",
+          "description": "at least 128 random bits; makes the record's tombstone commitment unguessable"
+        }
+      }
+    }
+  }
+}

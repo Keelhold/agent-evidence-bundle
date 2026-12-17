@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aeb.invictra.dev/v1/schemas/manifest.schema.json",
+  "title": "AEB manifest",
+  "type": "object",
+  "required": [
+    "aeb",
+    "type",
+    "bundle_id",
+    "created",
+    "parts",
+    "merkle"
+  ],
+  "properties": {
+    "aeb": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$"
+    },
+    "type": {
+      "const": "https://aeb.invictra.dev/v1/manifest"
+    },
+    "bundle_id": {
+      "$ref": "common.schema.json#/$defs/uuidv7"
+    },
+    "created": {
+      "$ref": "common.schema.json#/$defs/time"
+    },
+    "producer": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "integrity": {
+          "enum": [
+            "I1",
+            "I2",
+            "I3"
+          ]
+        },
+        "coverage": {
+          "enum": [
+            "C1",
+            "C2",
+            "C3"
+          ]
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "role",
+          "media_type",
+          "critical",
+          "digest",
+          "size"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "media_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "critical": {
+            "type": "boolean"
+          },
+          "digest": {
+            "$ref": "common.schema.json#/$defs/digestset"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "merkle": {
+      "type": "object",
+      "required": [
+        "alg",
+        "leaf_count",
+        "root"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "alg": {
+          "const": "rfc9162-sha256"
+        },
+        "leaf_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "root": {
+          "$ref": "common.schema.json#/$defs/sha256hex"
+        }
+      }
+    }
+  }
+}

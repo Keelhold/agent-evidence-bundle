@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aeb.invictra.dev/v1/schemas/tombstone.schema.json",
+  "title": "AEB tombstone line (a record removed under erasure)",
+  "type": "object",
+  "required": [
+    "tombstone"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "tombstone": {
+      "type": "object",
+      "required": [
+        "type",
+        "commitment",
+        "erasure"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "commitment": {
+          "$ref": "common.schema.json#/$defs/sha256hex",
+          "description": "SHA-256 of the removed line's bytes"
+        },
+        "erasure": {
+          "$ref": "common.schema.json#/$defs/uuidv7",
+          "description": "id of the custody record with event 'erased'"
+        }
+      }
+    }
+  }
+}

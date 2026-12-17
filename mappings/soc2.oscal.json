@@ -1,0 +1,152 @@
+{
+  "mapping-collection": {
+    "uuid": "5e449b81-ebe8-5d27-9919-53e37e691079",
+    "metadata": {
+      "title": "AEB v1 to AICPA Trust Services Criteria (SOC 2)",
+      "last-modified": "2026-12-14T00:00:00Z",
+      "version": "0.1.0-draft",
+      "oscal-version": "1.2.0",
+      "props": [
+        {
+          "name": "review-status",
+          "value": "unreviewed draft, not legal advice"
+        },
+        {
+          "name": "reviewer",
+          "value": ""
+        },
+        {
+          "name": "reviewed-version",
+          "value": ""
+        },
+        {
+          "name": "oscal-schema-validated",
+          "value": "no"
+        }
+      ],
+      "remarks": "Unreviewed draft, not legal advice. Structure follows the OSCAL control mapping model but has not been validated against the official OSCAL schema. The criteria text could not be read while drafting; every reference needs checking."
+    },
+    "provenance": {
+      "method": "human",
+      "matching-rationale": "semantic",
+      "status": "draft",
+      "mapping-description": "Which AEB v1 records and levels can serve as evidence for each requirement, and what remains the operator's job. Meeting an AEB level is not compliance."
+    },
+    "mappings": [
+      {
+        "uuid": "ecc7d062-feb4-57d5-a5af-7dd8de6ca2e7",
+        "source-resource": {
+          "type": "catalog",
+          "href": "https://aeb.invictra.dev/v1/spec"
+        },
+        "target-resource": {
+          "type": "catalog",
+          "href": "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services"
+        },
+        "maps": [
+          {
+            "uuid": "6d7c490c-efa0-5e41-bb8d-da7df557d6be",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-record-grant"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-record-agent"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "CC6.1"
+              }
+            ],
+            "remarks": "Logical access security (criterion wording to be confirmed)."
+          },
+          {
+            "uuid": "1ce14e42-44b9-51c4-9f5d-dc4e6a1a7ddf",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-record-grant"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-record-delegation"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-coverage-C2"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "CC6.3"
+              }
+            ],
+            "remarks": "Authorization of access based on roles and least privilege (wording to be confirmed)."
+          },
+          {
+            "uuid": "26e0233d-ffb8-5f2e-85a7-d7a65ba1a49a",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-record-action"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-coverage-C3"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "CC7.2"
+              }
+            ],
+            "remarks": "Monitoring of system components for anomalies (wording to be confirmed)."
+          },
+          {
+            "uuid": "1325a2e4-45e9-5f67-9f89-57bfa77c5ecb",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-integrity-I2"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "CC7.3"
+              }
+            ],
+            "remarks": "Evaluation of security events (wording to be confirmed)."
+          },
+          {
+            "uuid": "10d0f1e7-71b2-5cc6-88d3-60bc6e7a3b4f",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-record-approval"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "CC8.1"
+              }
+            ],
+            "remarks": "Change management, including authorization of changes (wording to be confirmed)."
+          }
+        ]
+      }
+    ]
+  }
+}

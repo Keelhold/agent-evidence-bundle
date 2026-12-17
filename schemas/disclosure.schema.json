@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aeb.invictra.dev/v1/schemas/disclosure.schema.json",
+  "title": "AEB disclosure line",
+  "type": "object",
+  "required": [
+    "record",
+    "disclosure"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "record": {
+      "$ref": "common.schema.json#/$defs/uuidv7"
+    },
+    "disclosure": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    }
+  }
+}

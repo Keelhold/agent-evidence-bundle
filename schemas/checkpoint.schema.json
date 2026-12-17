@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aeb.invictra.dev/v1/schemas/checkpoint.schema.json",
+  "title": "AEB checkpoint record",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    }
+  ],
+  "required": [
+    "leaf_count",
+    "merkle_root"
+  ],
+  "properties": {
+    "type": {
+      "const": "https://aeb.invictra.dev/v1/record/checkpoint"
+    },
+    "leaf_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "merkle_root": {
+      "$ref": "common.schema.json#/$defs/sha256hex"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "aeb": "1.0",
+  "type": "https://aeb.invictra.dev/v1/manifest",
+  "bundle_id": "01938a00-0000-7000-8000-00000000b002",
+  "created": "2026-12-01T10:59:00Z",
+  "producer": {
+    "name": "aeb-conformance-generator",
+    "version": "1"
+  },
+  "claims": {
+    "integrity": "I2",
+    "coverage": "C2"
+  },
+  "parts": [
+    {
+      "path": "records/records.jsonl",
+      "role": "https://aeb.invictra.dev/v1/part/records",
+      "media_type": "application/jsonl",
+      "critical": true,
+      "digest": {
+        "sha256": "2e249528832a2189d6e5f24838a0a34b61e879678d0d6b7e11925c98ad185dc9"
+      },
+      "size": 2758
+    },
+    {
+      "path": "records/disclosures.jsonl",
+      "role": "https://aeb.invictra.dev/v1/part/disclosures",
+      "media_type": "application/jsonl",
+      "critical": true,
+      "digest": {
+        "sha256": "66d18e44f9e9b7adf99bb3845c5bb06d51a7d8eb990a1bc3d0b73a30d9634cdf"
+      },
+      "size": 166
+    }
+  ],
+  "merkle": {
+    "alg": "rfc9162-sha256",
+    "leaf_count": 9,
+    "root": "1855686f939c3b2b523327d65c6a6e6e3a4041a453b839c6ed900e3c53e766a0"
+  }
+}

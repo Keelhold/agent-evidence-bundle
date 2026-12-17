@@ -1,0 +1,352 @@
+[
+  {
+    "bundle": "valid/01-minimal-i1-c1.aeb",
+    "valid": true,
+    "integrity": "I1",
+    "coverage": "C1",
+    "error": null
+  },
+  {
+    "bundle": "valid/02-signed-i2-c2.aeb",
+    "valid": true,
+    "integrity": "I2",
+    "coverage": "C2",
+    "error": null
+  },
+  {
+    "bundle": "valid/03-redacted-resealed-i2-c3.aeb",
+    "valid": true,
+    "integrity": "I2",
+    "coverage": "C3",
+    "error": null
+  },
+  {
+    "bundle": "valid/04-unknown-ancillary-ignored.aeb",
+    "valid": true,
+    "integrity": "I1",
+    "coverage": "C1",
+    "error": null
+  },
+  {
+    "bundle": "valid/05-certificate-signed-i2-c3.aeb",
+    "valid": true,
+    "integrity": "I2",
+    "coverage": "C3",
+    "error": null
+  },
+  {
+    "bundle": "valid/06-unzipped-directory",
+    "valid": true,
+    "integrity": "I2",
+    "coverage": "C2",
+    "error": null
+  },
+  {
+    "bundle": "valid/07-untrusted-key-counts-as-i1.aeb",
+    "valid": true,
+    "integrity": "I1",
+    "coverage": "C3",
+    "error": null
+  },
+  {
+    "bundle": "invalid/20-tampered-record.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_PART_DIGEST"
+  },
+  {
+    "bundle": "invalid/21-tampered-manifest-rebuilt.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_SEAL"
+  },
+  {
+    "bundle": "invalid/22-redaction-not-logged.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_REDACTION_UNLOGGED"
+  },
+  {
+    "bundle": "invalid/23-forged-disclosure.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_DISCLOSURE"
+  },
+  {
+    "bundle": "invalid/24-approval-redacted.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_PROTECTED"
+  },
+  {
+    "bundle": "invalid/25-grant-scope-redacted.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_PROTECTED"
+  },
+  {
+    "bundle": "invalid/26-missing-custody.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_CUSTODY_MISSING"
+  },
+  {
+    "bundle": "invalid/27-unknown-critical-part.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_CRITICAL_PART"
+  },
+  {
+    "bundle": "invalid/28-unknown-critical-record.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_CRITICAL_RECORD"
+  },
+  {
+    "bundle": "invalid/29-bad-signature.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_SIGNATURE"
+  },
+  {
+    "bundle": "invalid/30-timestamp-wrong-imprint.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_TIMESTAMP"
+  },
+  {
+    "bundle": "invalid/31-unsafe-path.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_PATH"
+  },
+  {
+    "bundle": "invalid/32-mimetype-not-first.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_MIMETYPE"
+  },
+  {
+    "bundle": "invalid/33-unlisted-file.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_UNLISTED"
+  },
+  {
+    "bundle": "invalid/34-checkpoint-mismatch.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_CHECKPOINT"
+  },
+  {
+    "bundle": "invalid/35-claim-not-met.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_CLAIM"
+  },
+  {
+    "bundle": "invalid/36-unknown-critical-extension.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_CRITICAL_RECORD"
+  },
+  {
+    "bundle": "invalid/37-signed-without-timestamp.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_CLAIM"
+  },
+  {
+    "bundle": "invalid/38-approval-removed.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_SEAL"
+  },
+  {
+    "bundle": "valid/08-erasure-tombstone-i2-c3.aeb",
+    "valid": true,
+    "integrity": "I2",
+    "coverage": "C3",
+    "error": null
+  },
+  {
+    "bundle": "valid/09-receipt-present-i3-unverified.aeb",
+    "valid": true,
+    "integrity": "I2",
+    "coverage": "C3",
+    "error": null
+  },
+  {
+    "bundle": "valid/10-embedded-audit-record-i2-c3.aeb",
+    "valid": true,
+    "integrity": "I2",
+    "coverage": "C3",
+    "error": null
+  },
+  {
+    "bundle": "invalid/39-tombstone-without-custody.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_TOMBSTONE"
+  },
+  {
+    "bundle": "invalid/40-tombstone-altered-commitment.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_SEAL"
+  },
+  {
+    "bundle": "invalid/41-tombstone-of-approval.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_PROTECTED"
+  },
+  {
+    "bundle": "invalid/42-tombstone-unsealed.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_TOMBSTONE"
+  },
+  {
+    "bundle": "invalid/43-evidence-reference-missing.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_EVIDENCE_REF"
+  },
+  {
+    "bundle": "invalid/44-receipt-for-missing-seal.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_RECEIPT"
+  },
+  {
+    "bundle": "valid/11-human-signoff-i2-c3.aeb",
+    "valid": true,
+    "integrity": "I2",
+    "coverage": "C3",
+    "error": null
+  },
+  {
+    "bundle": "valid/12-policy-signoff-i2-c3.aeb",
+    "valid": true,
+    "integrity": "I2",
+    "coverage": "C3",
+    "error": null
+  },
+  {
+    "bundle": "valid/13-batch-signoff-i2-c3.aeb",
+    "valid": true,
+    "integrity": "I2",
+    "coverage": "C3",
+    "error": null
+  },
+  {
+    "bundle": "valid/14-policy-revoked-later-i2-c3.aeb",
+    "valid": true,
+    "integrity": "I2",
+    "coverage": "C3",
+    "error": null
+  },
+  {
+    "bundle": "invalid/45-signoff-after-change.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_SIGNOFF"
+  },
+  {
+    "bundle": "invalid/46-signoff-key-not-trusted.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_SIGNOFF_KEY"
+  },
+  {
+    "bundle": "invalid/47-signoff-key-not-approver.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_SIGNOFF_KEY"
+  },
+  {
+    "bundle": "invalid/48-machine-key-human-approval.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_SIGNOFF_MACHINE"
+  },
+  {
+    "bundle": "invalid/49-policy-expired.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_POLICY_EXPIRED"
+  },
+  {
+    "bundle": "invalid/50-policy-revoked.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_POLICY_REVOKED"
+  },
+  {
+    "bundle": "invalid/51-policy-high-risk-out-of-scope.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_POLICY_SCOPE"
+  },
+  {
+    "bundle": "invalid/52-policy-new-client-out-of-scope.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_POLICY_SCOPE"
+  },
+  {
+    "bundle": "invalid/53-policy-opinion-out-of-scope.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_POLICY_SCOPE"
+  },
+  {
+    "bundle": "invalid/54-policy-not-signed-by-owner.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_POLICY"
+  },
+  {
+    "bundle": "invalid/55-batch-inclusion-wrong.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_SIGNOFF"
+  }
+]

@@ -1,0 +1,156 @@
+{
+  "mapping-collection": {
+    "uuid": "3d3e7713-e5ec-56ee-bdf3-c0030f4a9f79",
+    "metadata": {
+      "title": "AEB v1 to NIST AI RMF 1.0 (AI 100-1)",
+      "last-modified": "2026-12-14T00:00:00Z",
+      "version": "0.1.0-draft",
+      "oscal-version": "1.2.0",
+      "props": [
+        {
+          "name": "review-status",
+          "value": "unreviewed draft, not legal advice"
+        },
+        {
+          "name": "reviewer",
+          "value": ""
+        },
+        {
+          "name": "reviewed-version",
+          "value": ""
+        },
+        {
+          "name": "oscal-schema-validated",
+          "value": "no"
+        }
+      ],
+      "remarks": "Unreviewed draft, not legal advice. Structure follows the OSCAL control mapping model but has not been validated against the official OSCAL schema. Subcategory text checked against the NIST AIRC core page. NIST released a draft AI RMF 2.0 in December 2026; this mapping targets 1.0."
+    },
+    "provenance": {
+      "method": "human",
+      "matching-rationale": "semantic",
+      "status": "draft",
+      "mapping-description": "Which AEB v1 records and levels can serve as evidence for each requirement, and what remains the operator's job. Meeting an AEB level is not compliance."
+    },
+    "mappings": [
+      {
+        "uuid": "b0e559a9-4d92-5723-ab4c-213babe3c4b2",
+        "source-resource": {
+          "type": "catalog",
+          "href": "https://aeb.invictra.dev/v1/spec"
+        },
+        "target-resource": {
+          "type": "catalog",
+          "href": "https://airc.nist.gov/AI_RMF_Knowledge_Base/AI_RMF/Core_And_Profiles/5-sec-core"
+        },
+        "maps": [
+          {
+            "uuid": "db15d2da-44a3-5532-bcca-82508fd5799c",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-record-approval"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-coverage-C2"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "MAP-3.5"
+              }
+            ],
+            "remarks": "Processes for human oversight are defined, assessed and documented: approval records are evidence that the process ran."
+          },
+          {
+            "uuid": "90dc9327-04cf-5aed-a695-ce49b7dc4a64",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-record-grant"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-record-delegation"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "GOVERN-3.2"
+              }
+            ],
+            "remarks": "Roles and responsibilities for human-AI configurations and oversight: grants and delegations record who gave which authority."
+          },
+          {
+            "uuid": "a5e74c3f-7a5b-5a06-8594-45a53e4ae679",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-record-action"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-coverage-C3"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "MEASURE-2.4"
+              }
+            ],
+            "remarks": "Functionality and behavior are monitored in production: action records with input and output digests."
+          },
+          {
+            "uuid": "b8461f6e-9ee9-5412-a6c8-62bd1a0ad980",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-record-action"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-record-custody"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "MANAGE-4.1"
+              }
+            ],
+            "remarks": "Post-deployment monitoring plans, including appeal, override and incident response: AEB records the events; the plan is the operator's."
+          },
+          {
+            "uuid": "c081fdea-8382-5d15-ab9d-f281d17eb64e",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-integrity-I2"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-record-custody"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "MANAGE-4.3"
+              }
+            ],
+            "remarks": "Incidents and errors are tracked and documented: sealed bundles can be the incident record."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aeb.invictra.dev/v1/schemas/action.schema.json",
+  "title": "AEB action record",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    }
+  ],
+  "required": [
+    "agent",
+    "kind",
+    "outcome"
+  ],
+  "properties": {
+    "type": {
+      "const": "https://aeb.invictra.dev/v1/record/action"
+    },
+    "agent": {
+      "$ref": "common.schema.json#/$defs/uuidv7"
+    },
+    "grant": {
+      "$ref": "common.schema.json#/$defs/uuidv7"
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outcome": {
+      "enum": [
+        "success",
+        "failure",
+        "denied",
+        "pending"
+      ]
+    },
+    "approval_required": {
+      "type": "boolean"
+    },
+    "parent": {
+      "$ref": "common.schema.json#/$defs/uuidv7"
+    },
+    "target": {
+      "type": "string"
+    },
+    "input_digest": {
+      "$ref": "common.schema.json#/$defs/digestset"
+    },
+    "output_digest": {
+      "$ref": "common.schema.json#/$defs/digestset"
+    },
+    "trace_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "span_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "digest"
+        ],
+        "properties": {
+          "digest": {
+            "$ref": "common.schema.json#/$defs/digestset"
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "predicate_type": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        }
+      },
+      "description": "external audit records carried as attachments, for example draft-gilda agent audit records"
+    }
+  }
+}

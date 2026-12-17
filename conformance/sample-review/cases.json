@@ -1,0 +1,22 @@
+[
+  {
+    "file": "01-valid.json",
+    "valid": true,
+    "error": null
+  },
+  {
+    "file": "20-sample-not-from-seed.json",
+    "valid": false,
+    "error": "E_SAMPLE"
+  },
+  {
+    "file": "21-machine-signed.json",
+    "valid": false,
+    "error": "E_SIGNOFF_MACHINE"
+  },
+  {
+    "file": "22-seed-not-in-log.json",
+    "valid": false,
+    "error": "E_SAMPLE_SEED"
+  }
+]

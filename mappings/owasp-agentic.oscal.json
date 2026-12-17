@@ -1,0 +1,173 @@
+{
+  "mapping-collection": {
+    "uuid": "d9bb821e-0bd0-5272-a1a7-72d671730912",
+    "metadata": {
+      "title": "AEB v1 to OWASP Top 10 for Agentic Applications 2026",
+      "last-modified": "2026-12-14T00:00:00Z",
+      "version": "0.1.0-draft",
+      "oscal-version": "1.2.0",
+      "props": [
+        {
+          "name": "review-status",
+          "value": "unreviewed draft, not legal advice"
+        },
+        {
+          "name": "reviewer",
+          "value": ""
+        },
+        {
+          "name": "reviewed-version",
+          "value": ""
+        },
+        {
+          "name": "oscal-schema-validated",
+          "value": "no"
+        }
+      ],
+      "remarks": "Unreviewed draft, not legal advice. Structure follows the OSCAL control mapping model but has not been validated against the official OSCAL schema. Risk names checked against the OWASP index page; the per-risk pages were not read."
+    },
+    "provenance": {
+      "method": "human",
+      "matching-rationale": "semantic",
+      "status": "draft",
+      "mapping-description": "Which AEB v1 records and levels can serve as evidence for each requirement, and what remains the operator's job. Meeting an AEB level is not compliance."
+    },
+    "mappings": [
+      {
+        "uuid": "bcafe63f-e082-544d-af05-fbbfb22f73de",
+        "source-resource": {
+          "type": "catalog",
+          "href": "https://aeb.invictra.dev/v1/spec"
+        },
+        "target-resource": {
+          "type": "catalog",
+          "href": "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
+        },
+        "maps": [
+          {
+            "uuid": "3ab4662b-d57e-59fb-b933-e43e1af5bc6f",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-record-action"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-coverage-C2"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "ASI02"
+              }
+            ],
+            "remarks": "Tool Misuse and Exploitation: actions outside grant scope show up as C2 gaps. AEB detects after the fact; it does not prevent."
+          },
+          {
+            "uuid": "e4d59b82-0279-5dc0-a45c-0f50ef41f41a",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-record-grant"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-record-delegation"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-record-agent"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "ASI03"
+              }
+            ],
+            "remarks": "Identity and Privilege Abuse: grants, delegation chains and agent aliases make privilege use auditable."
+          },
+          {
+            "uuid": "e933e1a3-63b7-5139-9aba-bdb52ac30e55",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-record-delegation"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-record-action"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "ASI07"
+              }
+            ],
+            "remarks": "Insecure Inter-Agent Communication: delegations and parent links record which agent acted for which."
+          },
+          {
+            "uuid": "b45ba184-ba12-526e-bb9e-6bc751b9d463",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-record-action"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "ASI08"
+              }
+            ],
+            "remarks": "Cascading Failures: parent links and trace ids let an investigator follow a failure across agents."
+          },
+          {
+            "uuid": "616d7bba-c7d8-58db-8216-84a6211fb46e",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-record-approval"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "ASI09"
+              }
+            ],
+            "remarks": "Human-Agent Trust Exploitation: approval records show what a human approved and when."
+          },
+          {
+            "uuid": "23e08062-9698-5763-901f-4e8b72299208",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "aeb-integrity-I2"
+              },
+              {
+                "type": "control",
+                "id-ref": "aeb-record-custody"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "ASI10"
+              }
+            ],
+            "remarks": "Rogue Agents: sealed records an agent cannot alter after the fact."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aeb.invictra.dev/v1/schemas/sigstore-bundle.schema.json",
+  "title": "AEB profile of the Sigstore bundle v0.3 (DSSE only)",
+  "type": "object",
+  "required": [
+    "mediaType",
+    "verificationMaterial",
+    "dsseEnvelope"
+  ],
+  "properties": {
+    "mediaType": {
+      "const": "application/vnd.dev.sigstore.bundle.v0.3+json"
+    },
+    "verificationMaterial": {
+      "type": "object",
+      "properties": {
+        "publicKey": {
+          "type": "object",
+          "required": [
+            "hint"
+          ],
+          "properties": {
+            "hint": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "certificate": {
+          "type": "object",
+          "required": [
+            "rawBytes"
+          ],
+          "properties": {
+            "rawBytes": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "tlogEntries": {
+          "type": "array"
+        },
+        "timestampVerificationData": {
+          "type": "object",
+          "properties": {
+            "rfc3161Timestamps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "signedTimestamp"
+                ],
+                "properties": {
+                  "signedTimestamp": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "dsseEnvelope": {
+      "type": "object",
+      "required": [
+        "payload",
+        "payloadType",
+        "signatures"
+      ],
+      "properties": {
+        "payload": {
+          "type": "string"
+        },
+        "payloadType": {
+          "const": "application/vnd.in-toto+json"
+        },
+        "signatures": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "sig"
+            ],
+            "properties": {
+              "sig": {
+                "type": "string",
+                "minLength": 1
+              },
+              "keyid": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

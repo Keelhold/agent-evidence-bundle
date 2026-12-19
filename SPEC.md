@@ -300,10 +300,10 @@ A seal that is present but whose key is not trusted does not make the bundle inv
 | Level | Requirements |
 |---|---|
 | C1 actions | At least one action. Every action names an agent that has an agent record. |
-| C2 authority | C1, plus every action names a grant; the grant's scope covers the action's kind; the action's time is within the grant's `not_before` and `expires`; the acting agent is the grant's agent or is reached from it through delegations under that grant that cover the kind; every action with `approval_required: true` has an approval record with `decision: "approved"` (a rejection does not count). |
+| C2 authority | C1, plus every action names a grant; the grant's scope covers the action's kind; the action's time is within the grant's `not_before` and `expires`; the acting agent is the grant's agent or is reached from it through delegations under that grant that cover the kind; every action with `approval_required: true` has an approval record with `decision: "approved"`, unless the action's outcome is `denied`, in which case an approval record with any decision is enough (a rejection never covers an action that went ahead). |
 | C3 full | C2, plus every action has `input_digest` and `output_digest`; at least one checkpoint; every delegation's scope is covered by its grant's scope. |
 
-Coverage says what the bundle records, not whether the recorded behavior was right. An action with outcome `denied` and a rejected approval still count as covered.
+Coverage says what the bundle records, not whether the recorded behavior was right. An action with outcome `denied` whose approval was rejected still counts as covered: the bundle honestly records that approval was asked, refused and the action denied.
 
 ### 8.3 Claims and requirements
 

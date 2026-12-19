@@ -307,7 +307,7 @@ def write_zip(path, entries):
 
 # ---------- scenarios ----------
 
-def scenario(n, claims, digests=True, delegate=True, hide_target=True):
+def scenario(n, claims, digests=True, delegate=True, hide_target=True, decision="approved", outcome="success"):
     """A full scenario: two agents, a grant, a delegation, two actions, one approval, a checkpoint."""
     b = Bundle(n, claims)
     b.add({"type": R + "custody", "id": u7(1), "time": t(0),
@@ -329,7 +329,7 @@ def scenario(n, claims, digests=True, delegate=True, hide_target=True):
           "kind": "invoices.read", "outcome": "success", "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
           "salt": "cmVjb3JkLXNhbHQtYWN0aW9uLTY"}
     a2 = {"type": R + "action", "id": u7(7), "time": t(7), "agent": u7(3) if delegate else u7(2), "grant": u7(4),
-          "kind": "email.send", "outcome": "success", "approval_required": True, "parent": u7(6),
+          "kind": "email.send", "outcome": outcome, "approval_required": True, "parent": u7(6),
           "salt": "cmVjb3JkLXNhbHQtYWN0aW9uLTc"}
     if digests:
         a1.update(input_digest={"sha256": sha256hex(b"query: open invoices")},
@@ -339,7 +339,7 @@ def scenario(n, claims, digests=True, delegate=True, hide_target=True):
     hidden = b.hide(a2, "target", "mailto:accounts@customer.example", "c2FsdC1mb3ItdGFyZ2V0LTEyMzQ") if hide_target else None
     b.add(a1)
     b.add({"type": R + "approval", "id": u7(8), "time": t(6), "action": u7(7),
-           "approver": {"id": "pseudonym:7f3a91", "kind": "human", "pseudonymous": True}, "decision": "approved"})
+           "approver": {"id": "pseudonym:7f3a91", "kind": "human", "pseudonymous": True}, "decision": decision})
     b.add(a2)
     b.checkpoint(9, 8)
     return b, hidden
@@ -573,6 +573,10 @@ def build(out):
     b14.signoffs.append(policy_signoff(b14, "P-revoked-later"))
     emit("14-policy-revoked-later-i2-c3.aeb", b14.entries(), True, "I2", "C3")
 
+    b15, _ = scenario(15, {"integrity": "I2", "coverage": "C2"}, digests=False, decision="rejected", outcome="denied")
+    b15.seal()
+    emit("15-approval-rejected-action-denied-i2-c2.aeb", b15.entries(), True, "I2", "C2")
+
     b45 = signed_off(45)
     b45.signoffs.append(human_signoff(b45.item()))
     b45.lines[5] = b45.lines[5].replace(b'"outcome":"success"', b'"outcome":"failure"', 1)
@@ -623,6 +627,10 @@ def build(out):
     sos[1]["index"] = 0  # claims the other position in the batch
     b55[1].signoffs.append(sos[1])
     emit("55-batch-inclusion-wrong.aeb", b55[1].entries(), False, error="E_SIGNOFF")
+
+    b56, _ = scenario(0x56, {"integrity": "I2", "coverage": "C2"}, digests=False, decision="rejected")
+    b56.seal()
+    emit("56-approval-rejected-action-went-ahead.aeb", b56.entries(), False, error="E_CLAIM")
 
     # ---- sample review profile (SPEC 18): signed files checked against a small public log ----
     sdir = os.path.join(out, "sample-review")

@@ -273,6 +273,13 @@
     "error": null
   },
   {
+    "bundle": "valid/15-approval-rejected-action-denied-i2-c2.aeb",
+    "valid": true,
+    "integrity": "I2",
+    "coverage": "C2",
+    "error": null
+  },
+  {
     "bundle": "invalid/45-signoff-after-change.aeb",
     "valid": false,
     "integrity": null,
@@ -348,5 +355,12 @@
     "integrity": null,
     "coverage": null,
     "error": "E_SIGNOFF"
+  },
+  {
+    "bundle": "invalid/56-approval-rejected-action-went-ahead.aeb",
+    "valid": false,
+    "integrity": null,
+    "coverage": null,
+    "error": "E_CLAIM"
   }
 ]

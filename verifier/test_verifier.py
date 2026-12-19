@@ -199,10 +199,14 @@ class Units(unittest.TestCase):
         known = [(0, "action", act), (1, "approval", {"action": "a1", "decision": "rejected"})]
         rep = v.Report("unit")
         v.compute_coverage(known, {}, rep)
-        self.assertIn("action a1: requires approval but none is recorded", rep.gaps["C2"])
-        known[1] = (1, "approval", {"action": "a1", "decision": "approved"})
-        v.compute_coverage(known, {}, rep)
-        self.assertNotIn("action a1: requires approval but none is recorded", rep.gaps.get("C2", []))
+        gap = "action a1: requires approval but no approved decision is recorded"
+        self.assertIn(gap, rep.gaps["C2"])
+        for decision, outcome in (("approved", "success"), ("rejected", "denied")):  # asked, refused, denied stays covered
+            known[0] = (0, "action", dict(act, outcome=outcome))
+            known[1] = (1, "approval", {"action": "a1", "decision": decision})
+            rep = v.Report("unit")
+            v.compute_coverage(known, {}, rep)
+            self.assertNotIn(gap, rep.gaps.get("C2", []))
 
     def test_schemas_use_supported_keywords(self):
         def walk(x):

@@ -818,7 +818,7 @@ def compute_coverage(known, by_id, rep):
 
     actions = [r for _, k, r in known if k == "action"]
     delegations = [r for _, k, r in known if k == "delegation"]
-    approvals = {r["action"] for _, k, r in known if k == "approval"}
+    approvals = {r["action"] for _, k, r in known if k == "approval" and r.get("decision") == "approved"}
     gaps = {1: [], 2: [], 3: []}
     if not actions:
         gaps[1].append("no action records")

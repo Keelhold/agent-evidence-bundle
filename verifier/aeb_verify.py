@@ -818,7 +818,10 @@ def compute_coverage(known, by_id, rep):
 
     actions = [r for _, k, r in known if k == "action"]
     delegations = [r for _, k, r in known if k == "delegation"]
-    approvals = {r["action"] for _, k, r in known if k == "approval"}
+    approvals = {}
+    for _, k, r in known:
+        if k == "approval":
+            approvals.setdefault(r["action"], set()).add(r.get("decision"))
     gaps = {1: [], 2: [], 3: []}
     if not actions:
         gaps[1].append("no action records")
@@ -830,8 +833,10 @@ def compute_coverage(known, by_id, rep):
             gaps[2].append(f"action {a['id']}: no grant record")
         elif not authorized(a, g, delegations):
             gaps[2].append(f"action {a['id']}: not within grant {g['id']} (scope, time or agent)")
-        if a.get("approval_required") and a["id"] not in approvals:
-            gaps[2].append(f"action {a['id']}: requires approval but none is recorded")
+        # an approved decision is needed, except a denied action may rest on any recorded decision (ask, reject, deny)
+        if a.get("approval_required") and not ("approved" in approvals.get(a["id"], ())
+                                               or (a.get("outcome") == "denied" and a["id"] in approvals)):
+            gaps[2].append(f"action {a['id']}: requires approval but no approved decision is recorded")
         if "input_digest" not in a or "output_digest" not in a:
             gaps[3].append(f"action {a['id']}: input or output digest missing")
     if not any(k == "checkpoint" for _, k, _ in known):

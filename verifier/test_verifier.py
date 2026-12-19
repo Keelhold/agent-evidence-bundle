@@ -194,6 +194,20 @@ class Units(unittest.TestCase):
         self.assertFalse(v.scope_covers(["email.*"], "emailx.send"))
         self.assertFalse(v.scope_covers(["email.send"], "email.read"))
 
+    def test_rejected_approval_does_not_satisfy_required_approval(self):
+        act = {"id": "a1", "agent": "ag", "approval_required": True, "input_digest": "x", "output_digest": "y"}
+        known = [(0, "action", act), (1, "approval", {"action": "a1", "decision": "rejected"})]
+        rep = v.Report("unit")
+        v.compute_coverage(known, {}, rep)
+        gap = "action a1: requires approval but no approved decision is recorded"
+        self.assertIn(gap, rep.gaps["C2"])
+        for decision, outcome in (("approved", "success"), ("rejected", "denied")):  # asked, refused, denied stays covered
+            known[0] = (0, "action", dict(act, outcome=outcome))
+            known[1] = (1, "approval", {"action": "a1", "decision": decision})
+            rep = v.Report("unit")
+            v.compute_coverage(known, {}, rep)
+            self.assertNotIn(gap, rep.gaps.get("C2", []))
+
     def test_schemas_use_supported_keywords(self):
         def walk(x):
             if isinstance(x, dict):
